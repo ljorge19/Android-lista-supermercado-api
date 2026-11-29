@@ -3,6 +3,7 @@ package android.api.model;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.springframework.data.annotation.Id;
 
 public class Lista {
@@ -12,6 +13,8 @@ public class Lista {
 	private String nome;
 	private List<Produto> produtos;
 	private String comentario;
+	@JsonIgnore
+	private String ownerId;
 	public Lista() {
 		super();
 	}
@@ -27,6 +30,14 @@ public class Lista {
 	}
 	public void setId(String id) {
 		this.id = id;
+	}
+	@JsonIgnore
+	public String getOwnerId() {
+		return ownerId;
+	}
+	@JsonIgnore
+	public void setOwnerId(String ownerId) {
+		this.ownerId = ownerId;
 	}
 	public String getNome() {
 		return nome;

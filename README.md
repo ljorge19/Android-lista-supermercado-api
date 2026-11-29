@@ -14,9 +14,17 @@ mvn clean package
 java -jar target/android.api-0.0.1-SNAPSHOT.jar
 ```
 
-O health check é `GET /health`. A anotação de índice em `User` não cria
-automaticamente um índice: isso preserva o comportamento anterior. Índices já
-existentes no banco não são alterados por esta configuração.
+O health check é `GET /health`. `POST /user` cadastra login, nome e senha;
+o servidor armazena a senha com BCrypt. Use autenticação HTTP Basic sobre HTTPS
+para `GET /user/me` e para todas as rotas `/lista`. Cada lista é associada ao ID
+do usuário autenticado. As antigas rotas públicas de consulta e alteração de
+usuários não estão mais disponíveis, e versões anteriores da APK são
+incompatíveis com esta API.
+
+Esta versão não migra contas antigas com senha em texto puro nem atribui listas
+antigas a usuários. Faça backup antes de limpar o banco, caso os dados sejam
+necessários. O índice único de login é criado automaticamente; logins duplicados
+preexistentes precisam ser resolvidos antes da atualização.
 
 ## Render com Docker
 
