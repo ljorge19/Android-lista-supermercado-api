@@ -2,6 +2,7 @@ package android.api.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.data.annotation.Id;
 
 public class Lista {
@@ -33,15 +34,19 @@ public class Lista {
 	public void setNome(String nome) {
 		this.nome = nome;
 	}
+	@JsonProperty("produtos")
 	public List<Produto> getprodutos() {
 		return produtos;
 	}
+	@JsonProperty("produtos")
 	public void setprodutos(List<Produto> produtos) {
 		this.produtos = produtos;
 	}
+	@JsonProperty("comentario")
 	public String getcomentario() {
 		return comentario;
 	}
+	@JsonProperty("comentario")
 	public void setcomentario(String comentario) {
 		this.comentario = comentario;
 	}
